@@ -95,3 +95,9 @@ node tools/intel.mjs rules
 - [Privacy Policy](Docs/PRIVACY.md)
 - [Testing Guide](Docs/TESTING.md)
 - License: [MIT](LICENSE)
+
+---
+
+## Support
+
+SmartConsent is 100% free, open-source, and runs locally in your browser with zero tracking. If it saves you time and frustration, you can optionally [buy me a coffee](https://buymeacoffee.com/rickan).

@@ -2,6 +2,11 @@
 
 Alla väsentliga ändringar i **SmartConsent** (tidigare *Auto-Reject CMP*) dokumenteras i denna fil.
 
+## [1.0.3] - 2026-12-11
+
+### Tillagt
+- **Minimal About & Stöd-fotnot:** Lade till en diskret sidfot i [Src/popup/popup.html](file:///E:/TestMappMcp/SmartConsent/Src/popup/popup.html) (lokaliserad i [en/messages.json](file:///E:/TestMappMcp/SmartConsent/Src/_locales/en/messages.json) och [sv/messages.json](file:///E:/TestMappMcp/SmartConsent/Src/_locales/sv/messages.json)) med länk till GitHub och valfri Buy Me a Coffee (`https://buymeacoffee.com/rickan`), samt [.github/FUNDING.yml](file:///E:/TestMappMcp/SmartConsent/.github/FUNDING.yml) och stödsektion i [README.md](file:///E:/TestMappMcp/SmartConsent/README.md).
+
 ## [1.0.2] - 2026-12-11
 
 ### Tillagt

@@ -157,6 +157,27 @@
         color: var(--muted);
         white-space: nowrap;
       }
+      .footer {
+        margin-top: 12px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .footer-links {
+        display: flex;
+        gap: 8px;
+      }
+      .footer a {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+      .footer a:hover {
+        text-decoration: underline;
+      }
       button.secondary {
         background: var(--card);
         color: var(--text);
@@ -220,6 +241,15 @@
         <div id="debugList" class="debug-list" hidden></div>
       </div>
     </details>
+
+    <div class="footer">
+      <span data-i18n="footerFree">Gratis &amp; lokalt (MIT)</span>
+      <div class="footer-links">
+        <a href="https://github.com/MikaelRickan/SmartConsent" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>·</span>
+        <a href="https://buymeacoffee.com/rickan" target="_blank" rel="noopener noreferrer" data-i18n="footerCoffee">Bjud på en kaffe</a>
+      </div>
+    </div>
 
     <script src="popup.js"></script>
   </body>

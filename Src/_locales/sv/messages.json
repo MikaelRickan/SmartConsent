@@ -26,5 +26,7 @@
   "btnCopyLog": { "message": "Kopiera logg" },
   "btnCopied": { "message": "Kopierad!" },
   "btnClearLog": { "message": "Rensa" },
-  "eventsCount": { "message": "$1 händelser" }
+  "eventsCount": { "message": "$1 händelser" },
+  "footerFree": { "message": "Gratis & lokalt (MIT)" },
+  "footerCoffee": { "message": "Bjud på en kaffe" }
 }

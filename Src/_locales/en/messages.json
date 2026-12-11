@@ -26,5 +26,7 @@
   "btnCopyLog": { "message": "Copy log" },
   "btnCopied": { "message": "Copied!" },
   "btnClearLog": { "message": "Clear" },
-  "eventsCount": { "message": "$1 events" }
+  "eventsCount": { "message": "$1 events" },
+  "footerFree": { "message": "Free & local (MIT)" },
+  "footerCoffee": { "message": "Buy me a coffee" }
 }
