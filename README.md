@@ -5,93 +5,93 @@
 <h1 align="center">SmartConsent – Auto Reject Cookies</h1>
 
 <p align="center">
-  <strong>Ett lättviktigt, integritetsfokuserat Chrome-tillägg (Manifest V3) som automatiskt väljer <em>"Neka alla"</em> och aktivt stänger av <em>Berättigat intresse</em> i bakgrunden.</strong>
+  <strong>A lightweight, privacy-focused Chrome Extension (Manifest V3) that automatically chooses <em>"Reject All"</em> on cookie banners and actively turns off <em>Legitimate Interest</em> tracking in the background.</strong>
 </p>
 
 <p align="center">
-  <img src="IconsDesign.jpeg" alt="SmartConsent visual identity" width="640" />
+  <img src="Docs/popup-screenshot.png" alt="SmartConsent popup screenshot" width="320" />
 </p>
 
 ---
 
-## Mål och syfte
+## Goal & Purpose
 
-Många webbplatser använder medvetna designmönster (*dark patterns*) på sina samtyckesrutor: det räcker med ett klick för att **Acceptera alla**, medan det krävs flera menyer och manuella avmarkeringar för att **Neka alla** och stänga av **Berättigat intresse** (*Legitimate Interest*).
+Many websites rely on dark patterns in their cookie consent dialogs: accepting all tracking takes a single click, while rejecting everything and opting out of **Legitimate Interest** requires navigating multiple menus and manually toggling dozens of switches.
 
-Till skillnad från traditionella cookie-blockerare som bara döljer rutan visuellt (eller klickar *"Acceptera"* i bakgrunden) är målet med **SmartConsent** att:
-- **Avvisa spårning på riktigt:** Skickar `Sec-GPC: 1`, anropar CMP:ernas egna API:er eller stänger av alla aktiva samtyckes- och *Berättigat intresse*-reglage innan det sparar.
-- **Kräva noll konfiguration:** Fungerar direkt efter installation utan underhåll av sköra, sajtunika CSS-listor.
-- **Respektera användarens val:** Klickar aldrig *"Acceptera"* eller vidare till *Pay-or-Consent*-betalväggar, och lagrar all data 100 % lokalt i webbläsaren.
+Unlike traditional cookie blockers that only hide banners visually (or click *"Accept"* in the background), **SmartConsent** is built to:
+- **Actually reject tracking:** Sends `Sec-GPC: 1`, invokes Consent Management Platform (CMP) JavaScript APIs directly, or turns off all active consent and Legitimate Interest toggles before saving.
+- **Work with zero configuration:** No brittle, site-specific CSS selector lists to maintain.
+- **Respect user intent:** Never clicks *"Accept"* or routes you into *Pay-or-Consent* subscription walls, and keeps 100% of data local in your browser.
 
 ---
 
-## Så fungerar det (4-lagers Waterfall-arkitektur)
+## How It Works (4-Layer Waterfall Architecture)
 
-SmartConsent försöker avvisa spårning så tidigt och tyst som möjligt:
+SmartConsent resolves consent as early and quietly as possible:
 
-| Lager | Strategi | Vad det löser |
+| Layer | Strategy | What It Solves |
 | :--- | :--- | :--- |
-| **1. Protokoll & Signaler** | `Sec-GPC: 1` via `declarativeNetRequest` + `navigator.globalPrivacyControl = true` | Signalerar opt-out innan sidan laddas klart |
-| **2. Direkta CMP-API:er** | Anropar `Didomi`, `OneTrust`, `Cookiebot`, `Usercentrics`, `Complianz` och `Klaro` direkt i `window` | Avvisar tyst i bakgrunden utan att rutan ens hinner visas |
-| **3. Semantisk UI-motor** | `all_frames: true` + Shadow DOM (`queryAllDeep`), ARIA-roller, `checkbox`/`switch`/radio-reglage och viktad poängmodell (`sv`/`en`) | Hanterar flerstegsdialoger och stänger av *Berättigat intresse* |
-| **4. Kontroll & Popup** | Lokaliserad popup (`sv`/`en`), vitlistning (inkl. `Sec-GPC`-paus), *"Rensa cookies & ladda om"* och opt-in felsökningslogg | Ger användaren full kontroll per webbplats |
+| **1. Protocol & Signals** | `Sec-GPC: 1` via `declarativeNetRequest` + `navigator.globalPrivacyControl = true` | Signals opt-out before the page finishes loading |
+| **2. Direct CMP APIs** | Calls `Didomi`, `OneTrust`, `Cookiebot`, `Usercentrics`, `Complianz`, and `Klaro` directly in `window` | Rejects silently in the background before UI appears |
+| **3. Semantic UI Engine** | `all_frames: true` + Shadow DOM (`queryAllDeep`), ARIA roles, `checkbox`/`switch`/radio toggles, and weighted scoring (`en`/`sv`) | Handles multi-step dialogs and turns off Legitimate Interest |
+| **4. Control & Popup** | Localized popup (`en`/`sv`), per-site whitelist (including `Sec-GPC` pause), *"Clear cookies & reload"*, and opt-in debug log | Gives users full per-site control |
 
 ---
 
-## Installation (lokalt i Chrome)
+## Installation (Load Unpacked in Chrome)
 
-1. Klona eller ladda ner detta repository.
-2. Öppna `chrome://extensions` i Chrome och slå på **Developer mode** (*Utvecklarläge*).
-3. Klicka på **Load unpacked** (*Läs in okomprimerat*) och välj mappen `Src/`.
-4. *(Valfritt)* Aktivera **Allow in Incognito** under *Details* om du vill att tillägget även ska köras i inkognitofönster.
+1. Clone or download this repository.
+2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
+3. Click **Load unpacked** and select the `Src/` folder.
+4. *(Optional)* Enable **Allow in Incognito** under *Details* if you want SmartConsent active in Incognito windows.
 
 ---
 
-## Projektstruktur
+## Project Structure
 
 ```text
 SmartConsent/
-├── Src/                    # Själva Chrome-tillägget (Manifest V3)
+├── Src/                    # Chrome Extension package (Manifest V3)
 │   ├── manifest.json
-│   ├── _locales/           # Översättningar (sv, en)
-│   ├── icons/              # 16x16, 48x48, 128x128 PNG-ikoner
+│   ├── _locales/           # Translations (en, sv)
+│   ├── icons/              # 16x16, 48x48, 128x128 PNG icons
 │   ├── rules/              # declarativeNetRequest (Sec-GPC)
 │   ├── src/                # api_bridge.js, keywords.js/json, ui_engine.js, background.js
 │   └── popup/              # popup.html, popup.js
-├── tests/                  # Automatiserade tester & lokal test-dialog
-├── tools/                  # Internt CLI-verktyg (intel.mjs)
-├── Docs/                   # Changelog, integritetspolicy, testguide m.m.
-└── Spec.md                 # Ursprunglig arkitekturspecifikation
+├── tests/                  # Automated tests & local mock consent page
+├── tools/                  # Internal CLI tool (intel.mjs)
+├── Docs/                   # Changelog, privacy policy, testing guide
+└── Spec.md                 # Initial architecture specification
 ```
 
 ---
 
-## Utveckling & Bidra
+## Development & Contributing
 
-Projektet har **inga externa npm-beroenden** och kräver inget byggsteg (Node.js 20+ rekommenderas för tester och verktyg).
+This project has **zero external npm dependencies** and requires no build step (Node.js 20+ recommended for tests and tools).
 
 ```pwsh
-# Kör samtliga enhetstester (poängmodell + UI-motorns tillståndsmaskin)
+# Run all unit & state-machine tests
 node --test tests/*.test.js
 
-# Verifiera att keywords.json, keywords.js, manifest.json och gpc_headers.json är synkade
+# Verify keywords.json, keywords.js, manifest.json, and gpc_headers.json are in sync
 node tools/intel.mjs sync-check
 
-# Samla in nya CMP-kandidater från öppna regelbibliotek (DuckDuckGo Autoconsent & Consent-O-Matic)
+# Fetch new CMP candidates from open rulebases (DuckDuckGo Autoconsent & Consent-O-Matic)
 node tools/intel.mjs rules
 ```
 
-### Riktlinjer för bidrag (Pull Requests & Issues)
-- **Nya fraser:** Uppdatera både `Src/src/keywords.json` och `DEFAULT_CONFIG` i `Src/src/keywords.js` och verifiera med `node tools/intel.mjs sync-check` + `node --test tests/*.test.js`.
-- **Inga betalväggar / mörka mönster:** Knappar som leder till prenumerationer/betalning (t.ex. *Pay-or-Consent*) får aldrig läggas till som automatisk avvisning.
-- **Rapportera en sajt:** Aktivera *"Spara händelselogg"* under *Felsökning & logg* i popupen, besök sajten och kopiera loggen i ett GitHub Issue.
+### Contribution Guidelines
+- **Adding keywords:** Update both `Src/src/keywords.json` and `DEFAULT_CONFIG` in `Src/src/keywords.js`, then verify with `node tools/intel.mjs sync-check` and `node --test tests/*.test.js`.
+- **No Pay-or-Consent traps:** Buttons that lead to paid subscriptions must never be scored as free reject actions.
+- **Reporting a site:** Enable *"Save event log"* under *Debug & log* in the popup, visit the site, and paste the copied JSON log into a GitHub Issue.
 
 ---
 
-## Dokumentation & Licens
+## Documentation & License
 
-- [Arkitekturspecifikation](Spec.md)
-- [Ändringshistorik (Changelog)](Docs/CHANGELOG.md)
-- [Integritetspolicy](Docs/PRIVACY.md)
-- [Testguide](Docs/TESTING.md)
-- Licens: [MIT](LICENSE)
+- [Architecture Spec](Spec.md)
+- [Changelog](Docs/CHANGELOG.md)
+- [Privacy Policy](Docs/PRIVACY.md)
+- [Testing Guide](Docs/TESTING.md)
+- License: [MIT](LICENSE)
