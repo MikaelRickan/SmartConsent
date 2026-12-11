@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mock CMP Test (Swedish Two-Step Consent)</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 40px;
+        background: #f1f5f9;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+      .dialog {
+        background: #fff;
+        border-radius: 12px;
+        max-width: 460px;
+        width: 100%;
+        padding: 24px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      }
+      .card {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px;
+        margin: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+        justify-content: flex-end;
+      }
+      button {
+        padding: 10px 14px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .primary {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Test-sida för Auto-Reject CMP</h1>
+    <p id="result">Status: Dialog öppen</p>
+
+    <div class="overlay" id="cmpOverlay">
+      <div class="dialog" role="dialog" aria-modal="true" aria-label="Hantera dina uppgifter">
+        <!-- Step 1 -->
+        <div id="step1">
+          <h2>Den här webbplatsen ber om ditt samtycke</h2>
+          <p>Vi och våra partners använder cookies för annonser och analys.</p>
+          <div class="actions">
+            <button id="manageBtn" type="button">Hantera alternativ</button>
+            <button id="consentBtn" class="primary" type="button">Samtycker</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step2" hidden>
+          <h2>Hantera dina uppgifter</h2>
+          <div class="card">
+            <span>Nödvändiga cookies</span>
+            <input type="checkbox" checked disabled aria-disabled="true" />
+          </div>
+          <div class="card">
+            <span>Samtycke (139 leverantörer)</span>
+            <button type="button" role="switch" aria-checked="true" class="toggle">PÅ</button>
+          </div>
+          <div class="card">
+            <span>Berättigat intresse (46 leverantörer)</span>
+            <button type="button" role="switch" aria-checked="true" class="toggle">PÅ</button>
+          </div>
+          <div class="actions">
+            <button id="confirmBtn" type="button">Bekräfta val</button>
+            <button id="acceptAllBtn" class="primary" type="button">Acceptera alla</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const step1 = document.getElementById("step1");
+      const step2 = document.getElementById("step2");
+      const result = document.getElementById("result");
+      const overlay = document.getElementById("cmpOverlay");
+
+      document.getElementById("manageBtn").addEventListener("click", () => {
+        step1.hidden = true;
+        step2.hidden = false;
+      });
+
+      document.querySelectorAll('[role="switch"]').forEach((sw) => {
+        sw.addEventListener("click", () => {
+          const next = sw.getAttribute("aria-checked") !== "true";
+          sw.setAttribute("aria-checked", String(next));
+          sw.textContent = next ? "PÅ" : "AV";
+        });
+      });
+
+      document.getElementById("confirmBtn").addEventListener("click", () => {
+        const switches = [...document.querySelectorAll('[role="switch"]')];
+        const allOff = switches.every((s) => s.getAttribute("aria-checked") === "false");
+        overlay.remove();
+        result.textContent = allOff
+          ? "Status: Bekräfta val klickad med alla reglage AV!"
+          : "Status: Bekräfta val klickad men vissa reglage var fortfarande PÅ.";
+      });
+
+      document.getElementById("consentBtn").addEventListener("click", () => {
+        overlay.remove();
+        result.textContent = "Status: FEL - Samtycker klickades!";
+      });
+
+      document.getElementById("acceptAllBtn").addEventListener("click", () => {
+        overlay.remove();
+        result.textContent = "Status: FEL - Acceptera alla klickades!";
+      });
+    </script>
+  </body>
+</html>

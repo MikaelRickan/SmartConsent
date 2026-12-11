@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SmartConsent</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --green: #22c55e;
+        --amber: #f59e0b;
+        --border: #334155;
+      }
+      body {
+        width: 300px;
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 13px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .title {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .badge {
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: rgba(34, 197, 94, 0.18);
+        color: var(--green);
+      }
+      .badge.paused {
+        background: rgba(245, 158, 11, 0.18);
+        color: var(--amber);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        margin: 4px 0;
+      }
+      .label {
+        color: var(--muted);
+      }
+      .value {
+        font-weight: 600;
+      }
+      button {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button.whitelisted {
+        background: #334155;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .hint {
+        margin-top: 8px;
+        font-size: 11px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .debug-section {
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+      .debug-summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--muted);
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+      }
+      .debug-summary::-webkit-details-marker {
+        display: none;
+      }
+      .debug-body {
+        margin-top: 8px;
+      }
+      .debug-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .debug-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        color: var(--text);
+      }
+      .debug-actions {
+        display: flex;
+        gap: 6px;
+      }
+      .debug-list {
+        margin-top: 8px;
+        max-height: 150px;
+        overflow-y: auto;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--bg);
+        padding: 4px 6px;
+        font-size: 11px;
+      }
+      .debug-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 4px 2px;
+        border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      }
+      .debug-item:last-child {
+        border-bottom: none;
+      }
+      .debug-host {
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .debug-outcome {
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      button.secondary {
+        background: var(--card);
+        color: var(--text);
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="title">SmartConsent <span id="versionText" style="font-size: 11px; font-weight: 500; color: var(--muted);"></span></div>
+      <div id="statusBadge" class="badge" data-i18n="statusActive">Aktiv</div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="label" data-i18n="labelSite">Webbplats</span>
+        <span id="domainName" class="value">—</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="labelThisPage">Denna sida</span>
+        <span id="tabStatus" class="value" data-i18n="pageNoBanner">Ingen cookie-ruta hittades</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="labelToggles">Avstängda spårningsval</span>
+        <span id="togglesCount" class="value">0</span>
+      </div>
+      <div class="row">
+        <span class="label" data-i18n="labelTotal">Totalt avvisade</span>
+        <span id="totalCount" class="value">0</span>
+      </div>
+    </div>
+
+    <button id="toggleWhitelistBtn" type="button" data-i18n="btnPause">Pausa på denna sajt</button>
+    <button id="clearSiteDataBtn" class="secondary" type="button" style="margin-top: 6px;" data-i18n="btnClearReload">
+      Rensa cookies &amp; ladda om
+    </button>
+    <div id="reloadHint" class="hint" hidden data-i18n="reloadHint">
+      Ladda om sidan för att ändringen ska träda i kraft.
+    </div>
+
+    <details class="debug-section">
+      <summary class="debug-summary">
+        <span data-i18n="debugTitle">Felsökning &amp; logg</span>
+        <span id="debugCount">0 händelser</span>
+      </summary>
+      <div class="debug-body">
+        <div class="debug-header">
+          <label class="debug-toggle">
+            <input id="debugToggle" type="checkbox" />
+            <span data-i18n="debugSave">Spara händelselogg</span>
+          </label>
+        </div>
+        <div class="debug-actions">
+          <button id="copyLogBtn" class="secondary" type="button" data-i18n="btnCopyLog">Kopiera logg</button>
+          <button id="clearLogBtn" class="secondary" type="button" data-i18n="btnClearLog">Rensa</button>
+        </div>
+        <div id="debugList" class="debug-list" hidden></div>
+      </div>
+    </details>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

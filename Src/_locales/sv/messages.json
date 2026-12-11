@@ -1,0 +1,29 @@
+{
+  "extName": { "message": "SmartConsent – Auto Reject Cookies" },
+  "extShortName": { "message": "SmartConsent" },
+  "extDesc": {
+    "message": "Neka cookies automatiskt – väljer Neka alla och stänger av spårning och Berättigat intresse i bakgrunden."
+  },
+  "statusActive": { "message": "Aktiv" },
+  "statusWhitelisted": { "message": "Vitlistad" },
+  "statusInactive": { "message": "Inaktiv" },
+  "labelSite": { "message": "Webbplats" },
+  "labelThisPage": { "message": "Denna sida" },
+  "labelToggles": { "message": "Avstängda spårningsval" },
+  "labelTotal": { "message": "Totalt avvisade" },
+  "pageNotWeb": { "message": "Ej webbplats" },
+  "pagePaused": { "message": "Pausad" },
+  "pageNoBanner": { "message": "Ingen cookie-ruta hittades" },
+  "pageRejected": { "message": "Cookies avvisade" },
+  "btnPause": { "message": "Pausa på denna sajt" },
+  "btnResume": { "message": "Aktivera på denna sajt" },
+  "btnClearReload": { "message": "Rensa cookies & ladda om" },
+  "btnClearing": { "message": "Rensar..." },
+  "reloadHint": { "message": "Ladda om sidan för att ändringen ska träda i kraft." },
+  "debugTitle": { "message": "Felsökning & logg" },
+  "debugSave": { "message": "Spara händelselogg" },
+  "btnCopyLog": { "message": "Kopiera logg" },
+  "btnCopied": { "message": "Kopierad!" },
+  "btnClearLog": { "message": "Rensa" },
+  "eventsCount": { "message": "$1 händelser" }
+}

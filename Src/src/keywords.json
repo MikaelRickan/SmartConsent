@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-11",
+  "languages": {
+    "sv": {
+      "reject": [
+        { "phrase": "neka alla", "weight": 10 },
+        { "phrase": "neka allt", "weight": 10 },
+        { "phrase": "avvisa alla", "weight": 10 },
+        { "phrase": "avvisa allt", "weight": 10 },
+        { "phrase": "avböj alla", "weight": 10 },
+        { "phrase": "endast nödvändiga", "weight": 10 },
+        { "phrase": "endast nödvändiga cookies", "weight": 10 },
+        { "phrase": "bara nödvändiga", "weight": 10 },
+        { "phrase": "bara nödvändiga cookies", "weight": 10 },
+        { "phrase": "neka valfria", "weight": 10 },
+        { "phrase": "fortsätt utan att acceptera", "weight": 10 },
+        { "phrase": "tillåt nödvändiga", "weight": 10 },
+        { "phrase": "tillåt endast nödvändiga", "weight": 10 },
+        { "phrase": "acceptera nödvändiga", "weight": 10 },
+        { "phrase": "acceptera endast nödvändiga", "weight": 10 },
+        { "phrase": "godkänn nödvändiga", "weight": 10 },
+        { "phrase": "godkänn endast nödvändiga", "weight": 10 },
+        { "phrase": "samtycker inte", "weight": 10 }
+      ],
+      "save": [
+        { "phrase": "spara val", "weight": 10 },
+        { "phrase": "spara mina val", "weight": 10 },
+        { "phrase": "spara valda", "weight": 10 },
+        { "phrase": "spara och fortsätt", "weight": 10 },
+        { "phrase": "bekräfta val", "weight": 10 },
+        { "phrase": "bekräfta mina val", "weight": 10 },
+        { "phrase": "spara och stäng", "weight": 10 },
+        { "phrase": "spara inställningar", "weight": 10 }
+      ],
+      "navigate": [
+        { "phrase": "hantera alternativ", "weight": 5 },
+        { "phrase": "hantera inställningar", "weight": 5 },
+        { "phrase": "hantera", "weight": 5 },
+        { "phrase": "cookie-inställningar", "weight": 5 },
+        { "phrase": "cookieinställningar", "weight": 5 },
+        { "phrase": "inställningar", "weight": 5 },
+        { "phrase": "anpassa val", "weight": 5 },
+        { "phrase": "anpassa", "weight": 5 },
+        { "phrase": "visa syften", "weight": 5 },
+        { "phrase": "fler alternativ", "weight": 5 }
+      ],
+      "penalty": [
+        { "phrase": "acceptera", "weight": -50 },
+        { "phrase": "accepterar", "weight": -50 },
+        { "phrase": "godkänn", "weight": -50 },
+        { "phrase": "godkänner", "weight": -50 },
+        { "phrase": "tillåt", "weight": -50 },
+        { "phrase": "tillåter", "weight": -50 },
+        { "phrase": "jag förstår", "weight": -50 },
+        { "phrase": "samtycker", "weight": -50 },
+        { "phrase": "okej", "weight": -50 },
+        { "phrase": "fortsätt till betalning", "weight": -50 }
+      ]
+    },
+    "en": {
+      "reject": [
+        { "phrase": "reject all", "weight": 10 },
+        { "phrase": "reject non-essential", "weight": 10 },
+        { "phrase": "reject optional", "weight": 10 },
+        { "phrase": "decline all", "weight": 10 },
+        { "phrase": "deny all", "weight": 10 },
+        { "phrase": "refuse all", "weight": 10 },
+        { "phrase": "continue without accepting", "weight": 10 },
+        { "phrase": "only necessary", "weight": 10 },
+        { "phrase": "only essential", "weight": 10 },
+        { "phrase": "essential only", "weight": 10 },
+        { "phrase": "necessary only", "weight": 10 },
+        { "phrase": "use necessary cookies only", "weight": 10 },
+        { "phrase": "allow necessary", "weight": 10 },
+        { "phrase": "allow only necessary", "weight": 10 },
+        { "phrase": "accept necessary", "weight": 10 },
+        { "phrase": "accept only necessary", "weight": 10 },
+        { "phrase": "do not consent", "weight": 10 }
+      ],
+      "save": [
+        { "phrase": "save preferences", "weight": 10 },
+        { "phrase": "save my preferences", "weight": 10 },
+        { "phrase": "save settings", "weight": 10 },
+        { "phrase": "apply settings", "weight": 10 },
+        { "phrase": "confirm choices", "weight": 10 },
+        { "phrase": "confirm my choices", "weight": 10 },
+        { "phrase": "save choices", "weight": 10 },
+        { "phrase": "save & exit", "weight": 10 },
+        { "phrase": "save & close", "weight": 10 },
+        { "phrase": "save and close", "weight": 10 }
+      ],
+      "navigate": [
+        { "phrase": "manage options", "weight": 5 },
+        { "phrase": "manage preferences", "weight": 5 },
+        { "phrase": "manage", "weight": 5 },
+        { "phrase": "cookie settings", "weight": 5 },
+        { "phrase": "privacy preferences", "weight": 5 },
+        { "phrase": "options", "weight": 5 },
+        { "phrase": "settings", "weight": 5 },
+        { "phrase": "preferences", "weight": 5 },
+        { "phrase": "customize", "weight": 5 },
+        { "phrase": "customise", "weight": 5 }
+      ],
+      "penalty": [
+        { "phrase": "agree", "weight": -50 },
+        { "phrase": "accept all", "weight": -50 },
+        { "phrase": "allow all", "weight": -50 },
+        { "phrase": "i agree", "weight": -50 },
+        { "phrase": "consent", "weight": -50 },
+        { "phrase": "consent and continue", "weight": -50 }
+      ]
+    }
+  }
+}

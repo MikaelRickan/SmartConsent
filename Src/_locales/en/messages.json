@@ -1,0 +1,29 @@
+{
+  "extName": { "message": "SmartConsent – Auto Reject Cookies" },
+  "extShortName": { "message": "SmartConsent" },
+  "extDesc": {
+    "message": "Automatically reject cookies and turn off Legitimate Interest tracking in the background."
+  },
+  "statusActive": { "message": "Active" },
+  "statusWhitelisted": { "message": "Paused" },
+  "statusInactive": { "message": "Inactive" },
+  "labelSite": { "message": "Website" },
+  "labelThisPage": { "message": "This page" },
+  "labelToggles": { "message": "Tracking choices off" },
+  "labelTotal": { "message": "Total rejected" },
+  "pageNotWeb": { "message": "Not a website" },
+  "pagePaused": { "message": "Paused" },
+  "pageNoBanner": { "message": "No cookie banner found" },
+  "pageRejected": { "message": "Cookies rejected" },
+  "btnPause": { "message": "Pause on this site" },
+  "btnResume": { "message": "Enable on this site" },
+  "btnClearReload": { "message": "Clear cookies & reload" },
+  "btnClearing": { "message": "Clearing..." },
+  "reloadHint": { "message": "Reload the page for the change to take effect." },
+  "debugTitle": { "message": "Debug & log" },
+  "debugSave": { "message": "Save event log" },
+  "btnCopyLog": { "message": "Copy log" },
+  "btnCopied": { "message": "Copied!" },
+  "btnClearLog": { "message": "Clear" },
+  "eventsCount": { "message": "$1 events" }
+}
