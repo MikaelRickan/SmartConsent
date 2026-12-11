@@ -169,7 +169,17 @@
       }
       .footer-links {
         display: flex;
-        gap: 8px;
+        align-items: center;
+        gap: 6px;
+      }
+      .lang-select {
+        padding: 1px 4px;
+        font-size: 10px;
+        border-radius: 4px;
+        background: var(--card);
+        color: var(--text);
+        border: 1px solid var(--border);
+        cursor: pointer;
       }
       .footer a {
         color: #93c5fd;
@@ -245,9 +255,19 @@
     <div class="footer">
       <span data-i18n="footerFree">Gratis &amp; lokalt (MIT)</span>
       <div class="footer-links">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="sv">SV</option>
+          <option value="da">DA</option>
+          <option value="nb">NO</option>
+          <option value="fi">FI</option>
+          <option value="de">DE</option>
+          <option value="fr">FR</option>
+          <option value="es">ES</option>
+        </select>
         <a href="https://github.com/MikaelRickan/SmartConsent" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span>·</span>
-        <a href="https://buymeacoffee.com/rickan" target="_blank" rel="noopener noreferrer" data-i18n="footerCoffee">Bjud på en kaffe</a>
+        <a href="https://buymeacoffee.com/rickan" target="_blank" rel="noopener noreferrer" data-i18n="footerCoffee">Stöd projektet</a>
       </div>
     </div>
 

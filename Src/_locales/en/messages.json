@@ -28,5 +28,12 @@
   "btnClearLog": { "message": "Clear" },
   "eventsCount": { "message": "$1 events" },
   "footerFree": { "message": "Free & local (MIT)" },
-  "footerCoffee": { "message": "Buy me a coffee" }
+  "footerCoffee": { "message": "Buy me a coffee" },
+  "logApiRejected": { "message": "Rejected (API)" },
+  "logDirectReject": { "message": "Rejected directly" },
+  "logTogglesOff": { "message": "$1 choices off" },
+  "logSaved": { "message": "Saved choices" },
+  "logExpanded": { "message": "Opened settings" },
+  "logUnhandled": { "message": "Unhandled" },
+  "logUnknown": { "message": "Unknown" }
 }

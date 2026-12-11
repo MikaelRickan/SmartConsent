@@ -28,5 +28,12 @@
   "btnClearLog": { "message": "Rensa" },
   "eventsCount": { "message": "$1 händelser" },
   "footerFree": { "message": "Gratis & lokalt (MIT)" },
-  "footerCoffee": { "message": "Bjud på en kaffe" }
+  "footerCoffee": { "message": "Stöd projektet" },
+  "logApiRejected": { "message": "Avvisad (API)" },
+  "logDirectReject": { "message": "Avvisad direkt" },
+  "logTogglesOff": { "message": "$1 val avstängda" },
+  "logSaved": { "message": "Sparade val" },
+  "logExpanded": { "message": "Öppnade inställningar" },
+  "logUnhandled": { "message": "Ej hanterad" },
+  "logUnknown": { "message": "Okänd" }
 }

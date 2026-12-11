@@ -1,6 +1,39 @@
 "use strict";
 
+let overrideMessages = null;
+let currentLang = "";
+let lastTabState = null;
+
+const SUPPORTED_LANGS = ["en", "sv", "da", "nb", "fi", "de", "fr", "es"];
+
+async function loadLocaleOverride(lang) {
+  if (!lang || !SUPPORTED_LANGS.includes(lang)) {
+    overrideMessages = null;
+    currentLang = "";
+    return;
+  }
+  try {
+    const url = chrome.runtime.getURL(`_locales/${lang}/messages.json`);
+    const res = await fetch(url);
+    if (res.ok) {
+      overrideMessages = await res.json();
+      currentLang = lang;
+    }
+  } catch {
+    overrideMessages = null;
+  }
+}
+
 function t(key, fallback, substitutions) {
+  if (overrideMessages && overrideMessages[key]?.message) {
+    let msg = overrideMessages[key].message;
+    if (Array.isArray(substitutions)) {
+      substitutions.forEach((val, idx) => {
+        msg = msg.replace(`$${idx + 1}`, String(val));
+      });
+    }
+    return msg;
+  }
   try {
     const msg = chrome?.i18n?.getMessage?.(key, substitutions);
     if (msg) return msg;
@@ -36,6 +69,7 @@ function getHostname(url) {
 }
 
 function renderState({ hostname, whitelisted, tabStat, totalRejected }) {
+  lastTabState = { hostname, whitelisted, tabStat, totalRejected };
   const domainEl = document.getElementById("domainName");
   const badgeEl = document.getElementById("statusBadge");
   const tabStatusEl = document.getElementById("tabStatus");
@@ -85,7 +119,26 @@ function renderState({ hostname, whitelisted, tabStat, totalRejected }) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  const { uiLanguage } = await chrome.storage.local.get({ uiLanguage: "" });
+  const rawUiLang = (chrome?.i18n?.getUILanguage?.() || "en").toLowerCase();
+  const shortLang = rawUiLang.split("-")[0];
+  const mappedLang = shortLang === "no" ? "nb" : shortLang;
+  const browserLang = SUPPORTED_LANGS.includes(mappedLang) ? mappedLang : "en";
+  const activeLang = SUPPORTED_LANGS.includes(uiLanguage)
+    ? uiLanguage
+    : browserLang;
+
+  if (SUPPORTED_LANGS.includes(uiLanguage)) {
+    await loadLocaleOverride(uiLanguage);
+  } else {
+    currentLang = browserLang;
+  }
+
   applyTranslations();
+  const langSelect = document.getElementById("langSelect");
+  if (langSelect) {
+    langSelect.value = activeLang;
+  }
   const versionEl = document.getElementById("versionText");
   if (versionEl && chrome?.runtime?.getManifest) {
     versionEl.textContent = `v${chrome.runtime.getManifest().version}`;
@@ -162,20 +215,24 @@ document.addEventListener("DOMContentLoaded", async () => {
   function formatOutcome(entry) {
     switch (entry.outcome) {
       case "api-rejected":
-        return entry.cmp ? `API (${entry.cmp})` : "Avvisad (API)";
+        return entry.cmp
+          ? `API (${entry.cmp})`
+          : t("logApiRejected", "Avvisad (API)");
       case "direct-reject":
-        return "Avvisad direkt";
+        return t("logDirectReject", "Avvisad direkt");
       case "toggle-and-save":
         return entry.togglesDisabled > 0
-          ? `${entry.togglesDisabled} val avstängda`
-          : "Sparade val";
+          ? t("logTogglesOff", `${entry.togglesDisabled} val avstängda`, [
+              String(entry.togglesDisabled),
+            ])
+          : t("logSaved", "Sparade val");
       case "expand-settings":
-        return "Öppnade inställningar";
+        return t("logExpanded", "Öppnade inställningar");
       case "unhandled-dialog":
       case "unhandled-settings-view":
-        return "Ej hanterad";
+        return t("logUnhandled", "Ej hanterad");
       default:
-        return entry.outcome || "Okänd";
+        return entry.outcome || t("logUnknown", "Okänd");
     }
   }
 
@@ -246,6 +303,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       refreshDebugCount();
     });
   });
+
+  if (langSelect) {
+    langSelect.addEventListener("change", async () => {
+      const nextLang = langSelect.value;
+      await chrome.storage.local.set({ uiLanguage: nextLang });
+      await loadLocaleOverride(nextLang);
+      applyTranslations();
+      if (lastTabState) renderState(lastTabState);
+      refreshDebugCount();
+    });
+  }
 
   refreshDebugCount();
 });
