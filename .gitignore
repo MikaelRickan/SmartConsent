@@ -9,6 +9,11 @@ desktop.ini
 # Chrome unpacked extension runtime cache
 Src/_metadata/
 
+# Internal / local-only agent docs & generated intel reports (not pushed to GitHub)
+AGENTS.md
+Docs/INTEL_REPORT.md
+Docs/Epics/
+
 # Logs & temporary files
 *.log
 *.zip
