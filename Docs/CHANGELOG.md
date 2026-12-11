@@ -2,6 +2,12 @@
 
 Alla väsentliga ändringar i **SmartConsent** (tidigare *Auto-Reject CMP*) dokumenteras i denna fil.
 
+## [1.0.1] - 2026-12-11
+
+### Tillagt
+- **"Add missing site" / "Lägg till saknad sajt":** Lade till knapp i [Src/popup/popup.html](file:///E:/TestMappMcp/SmartConsent/Src/popup/popup.html) / [Src/popup/popup.js](file:///E:/TestMappMcp/SmartConsent/Src/popup/popup.js) samt [cmp-report.yml](file:///E:/TestMappMcp/SmartConsent/.github/ISSUE_TEMPLATE/cmp-report.yml) så att användare enkelt kan rapportera saknade sajter till GitHub Issues.
+- **Chrome Web Store-paket & material:** Lade till [Docs/STORE_LISTING.md](file:///E:/TestMappMcp/SmartConsent/Docs/STORE_LISTING.md) (färdiga texter & behörighetsmotiveringar) och [Docs/store-screenshot-1280x800.png](file:///E:/TestMappMcp/SmartConsent/Docs/store-screenshot-1280x800.png) (`1280×800` PNG utan alfatransparens).
+
 ## [1.0.0] - 2026-12-11
 
 ### Tillagt

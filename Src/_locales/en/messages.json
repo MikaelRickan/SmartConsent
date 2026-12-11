@@ -18,6 +18,7 @@
   "btnPause": { "message": "Pause on this site" },
   "btnResume": { "message": "Enable on this site" },
   "btnClearReload": { "message": "Clear cookies & reload" },
+  "btnMissingSite": { "message": "Add missing site" },
   "btnClearing": { "message": "Clearing..." },
   "reloadHint": { "message": "Reload the page for the change to take effect." },
   "debugTitle": { "message": "Debug & log" },

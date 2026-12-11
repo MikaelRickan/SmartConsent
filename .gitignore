@@ -17,6 +17,7 @@ Docs/Epics/
 # Logs & temporary files
 *.log
 *.zip
+dist/
 tmp/
 temp/
 

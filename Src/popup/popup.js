@@ -43,6 +43,7 @@ function renderState({ hostname, whitelisted, tabStat, totalRejected }) {
   const totalEl = document.getElementById("totalCount");
   const btnEl = document.getElementById("toggleWhitelistBtn");
   const clearSiteBtn = document.getElementById("clearSiteDataBtn");
+  const missingSiteBtn = document.getElementById("missingSiteBtn");
 
   domainEl.textContent = hostname || t("pageNotWeb", "Ej webbplats");
   totalEl.textContent = String(totalRejected ?? 0);
@@ -52,11 +53,13 @@ function renderState({ hostname, whitelisted, tabStat, totalRejected }) {
     badgeEl.classList.add("paused");
     btnEl.disabled = true;
     if (clearSiteBtn) clearSiteBtn.disabled = true;
+    if (missingSiteBtn) missingSiteBtn.disabled = true;
     return;
   }
 
   btnEl.disabled = false;
   if (clearSiteBtn) clearSiteBtn.disabled = false;
+  if (missingSiteBtn) missingSiteBtn.disabled = false;
 
   if (whitelisted) {
     badgeEl.textContent = t("statusWhitelisted", "Vitlistad");
@@ -135,6 +138,19 @@ document.addEventListener("DOMContentLoaded", async () => {
         window.close();
       }
     );
+  });
+
+  const missingSiteBtn = document.getElementById("missingSiteBtn");
+  missingSiteBtn.addEventListener("click", () => {
+    if (!hostname) return;
+    const issueUrl = new URL(
+      "https://github.com/MikaelRickan/SmartConsent/issues/new"
+    );
+    issueUrl.searchParams.set("template", "cmp-report.yml");
+    issueUrl.searchParams.set("labels", "cmp-report");
+    issueUrl.searchParams.set("title", `Missing site: ${hostname}`);
+    issueUrl.searchParams.set("site_url", `https://${hostname}`);
+    chrome.tabs.create({ url: issueUrl.toString() });
   });
 
   const debugCountEl = document.getElementById("debugCount");

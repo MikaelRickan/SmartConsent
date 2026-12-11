@@ -18,6 +18,7 @@
   "btnPause": { "message": "Pausa på denna sajt" },
   "btnResume": { "message": "Aktivera på denna sajt" },
   "btnClearReload": { "message": "Rensa cookies & ladda om" },
+  "btnMissingSite": { "message": "Lägg till saknad sajt" },
   "btnClearing": { "message": "Rensar..." },
   "reloadHint": { "message": "Ladda om sidan för att ändringen ska träda i kraft." },
   "debugTitle": { "message": "Felsökning & logg" },
