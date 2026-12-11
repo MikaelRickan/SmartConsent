@@ -12,8 +12,8 @@ function getHostnameFromUrl(url) {
 }
 
 const MAX_DEBUG_LOGS = 50;
-// Set to your GitHub Pages URL when ready (e.g. "https://<user>.github.io/<repo>/keywords.json")
-const REMOTE_KEYWORDS_URL = "";
+const REMOTE_KEYWORDS_URL =
+  "https://mikaelrickan.github.io/SmartConsent/Src/src/keywords.json";
 const KEYWORDS_SYNC_ALARM = "sync-remote-keywords";
 const MAX_KEYWORDS_BYTES = 200 * 1024;
 const WHITELIST_GPC_RULE_ID = 1000;
@@ -121,6 +121,9 @@ async function syncRemoteKeywords() {
 if (REMOTE_KEYWORDS_URL && chrome.alarms) {
   chrome.runtime.onInstalled.addListener(() => {
     chrome.alarms.create(KEYWORDS_SYNC_ALARM, { periodInMinutes: 1440 });
+    syncRemoteKeywords();
+  });
+  chrome.runtime.onStartup.addListener(() => {
     syncRemoteKeywords();
   });
   chrome.alarms.onAlarm.addListener((alarm) => {

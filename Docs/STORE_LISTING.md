@@ -58,7 +58,7 @@ Unlike cookie blockers that only hide banners visually (or silently accept track
   `Used exclusively when the user clicks "Clear cookies & reload" in the popup to clear cookies and localStorage/sessionStorage across frames (including Incognito) so a previously saved consent choice can be re-evaluated.`
 
 - **`alarms`:**
-  `Reserved for optional daily synchronization of public open-source keyword JSON rules (currently disabled by default with no remote calls).`
+  `Used to schedule a daily background fetch of updated keyword JSON rules from https://mikaelrickan.github.io/SmartConsent/Src/src/keywords.json (pure JSON data, validated against schema with local fallback).`
 
 - **Remote Code:**
   `No, I am not using Remote Code.` (All executable logic is bundled in the extension package.)

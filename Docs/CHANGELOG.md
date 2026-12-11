@@ -2,6 +2,11 @@
 
 Alla väsentliga ändringar i **SmartConsent** (tidigare *Auto-Reject CMP*) dokumenteras i denna fil.
 
+## [1.0.2] - 2026-12-11
+
+### Tillagt
+- **Aktiverad GitHub Pages-synk för `keywords.json`:** Satte `REMOTE_KEYWORDS_URL` i [Src/src/background.js](file:///E:/TestMappMcp/SmartConsent/Src/src/background.js) till `https://mikaelrickan.github.io/SmartConsent/Src/src/keywords.json` med dygnsvis synk via `chrome.alarms` samt vid uppstart (`onStartup`), med strikt schemavalidering och lokal fallback.
+
 ## [1.0.1] - 2026-12-11
 
 ### Tillagt
