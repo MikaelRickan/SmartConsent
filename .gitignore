@@ -1,0 +1,28 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Chrome unpacked extension runtime cache
+Src/_metadata/
+
+# Internal / local-only agent docs, Chrome Web Store listing assets & generated intel reports (not pushed to GitHub)
+AGENTS.md
+LINKS_AND_RELEASE.md
+Docs/STORE_LISTING.md
+Docs/store-screenshot-1280x800.png
+Docs/INTEL_REPORT.md
+Docs/Epics/
+
+# Logs & temporary files
+*.log
+*.zip
+dist/
+tmp/
+temp/
+
+# Node (if packages are ever added)
+node_modules/

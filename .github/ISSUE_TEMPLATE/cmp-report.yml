@@ -1,0 +1,24 @@
+name: Add missing site / Report cookie banner
+description: Report a website where SmartConsent did not automatically reject cookies or Legitimate Interest.
+title: "Missing site: "
+labels: ["cmp-report"]
+body:
+  - type: input
+    id: site_url
+    attributes:
+      label: Website URL
+      placeholder: "https://example.com"
+    validations:
+      required: true
+  - type: textarea
+    id: button_labels
+    attributes:
+      label: Button labels shown on the banner (optional)
+      description: Copy the exact text of the Reject / Manage / Save buttons if visible, or paste your Debug log JSON.
+      placeholder: 'e.g. "Manage options", "Reject all", "Save preferences"'
+  - type: checkboxes
+    id: paywall_check
+    attributes:
+      label: Banner type
+      options:
+        - label: It has a free "Reject" or "Manage" option (not a paid Pay-or-Consent wall)
